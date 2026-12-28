@@ -2,7 +2,7 @@
   "_README": "THE GAMES MANIFEST — one list, two readers. Canonical copy lives here at builds/_shared/games.json. It is copied into flashpoint-landing/public/ and thearena/public/ by builds/_shared/sync-games.sh at build time. Edit THIS file, run the script, rebuild. Never edit a copy in a public/ folder — it is overwritten.",
   "_why_not_a_runtime_fetch": "The Arena and the landing page are different subdomains, so a single runtime URL would mean a cross-origin request. On a school network that turns a slow or blocked landing site into missing game links inside the Arena. A build-time copy costs a rebuild when a URL changes and cannot fail in front of a student. Revisit if the shop ever wants URL edits without a deploy — Josh, 2026-09-18.",
   "schema_version": "1.0",
-  "updated": "2026-10-15",
+  "updated": "2026-12-28",
   "games": [
     {
       "id": "us11r-1776",
@@ -23,8 +23,8 @@
       "title": "The Fragile Republic",
       "period": "1787–1820",
       "accent": "#6B9BD1",
-      "status": "live",
-      "url": "https://early-republic.flashpointhistory.com"
+      "status": "planned",
+      "url": null
     },
     {
       "id": "us11r-1850",
@@ -133,8 +133,8 @@
       "title": "A World on Fire",
       "period": "WWI · Global 10R",
       "accent": "#B0A05A",
-      "status": "live",
-      "url": "https://wof-global10r.netlify.app",
+      "status": "planned",
+      "url": null,
       "_move_before_linking": "READ THIS BEFORE WIRING THE GLOBAL 10.5 UNIT ROOM. This game is still on wof-global10r.netlify.app; every other live game is on a flashpointhistory.com subdomain. BK ruled 2026-09-18 that Global games are deferred and 1914 moves onto the domain WITH that set — it is his first game, the original proof of concept, and it goes over with the rest rather than alone. Safe to leave today because nothing links it from the Arena: Will declined a Unit 1 link on 09-11 (1914 is 10.5, not 10.1). The moment a 10.5 room links it, it is live on two surfaces — move it first, then change the url below. One line."
     },
     {
