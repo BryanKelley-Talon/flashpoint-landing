@@ -21,7 +21,7 @@ const SECTIONS = [
       [C]: "Indian cotton and the famine of 1876, the opium trade, Lin Zexu, the First Opium War, the Treaty of Nanjing, Leopold's Congo, the Meiji government, the Iwakura Mission, the Satsuma Rebellion",
       [T]: 'About 20 minutes of class. Solo. Students download a PDF game log and turn it in.',
       [N]: 'Students give orders for Britain and for King Leopold. The game covers famine, addiction and forced labor. Preview it. Its scenes were made with AI, and the first screen says so.' } },
-    { id: 'world-on-fire', t: 'World on Fire', img: 'wof', alt: 'The first screen: four acts, from Choosing Sides to The Peace Table', url: 'worldonfire.flashpointhistory.com' }] },
+    { id: 'world-on-fire', t: 'World on Fire', img: 'wof', alt: 'August 1914: a map of Europe on fire, with a newspaper headline, Germans in Belgium', url: 'worldonfire.flashpointhistory.com' }] },
   { id: 'us', short: 'US 11R', name: 'US History and Government 11R', items: [
     { id: 'family-lines', t: 'Family Lines: The Ashwoods in Crisis (1820–1861)', img: 'family', alt: 'A sealed letter from the family trunk, with a button to break the seal', url: 'familylines.flashpointhistory.com', log: 1, rows: {
       [W]: "Students open a family's trunk and read nine documents in order: letters, journal pages, newspapers and notes. They watch one Missouri family split over slavery, then answer one question with two documents as proof.",
