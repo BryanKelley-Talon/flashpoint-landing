@@ -168,7 +168,7 @@ const cut = (t, x) => { if (!t.includes(x)) throw new Error('front page: a line 
 const dk = by.docket.rows
 const FRONT = {
   // 1776's own entry is Sam's to write (CJ 12:35); until then its pop-out holds the card's line
-  1776: { id: '1776', kind: 'Simulation', t: '1776: The Question That Started Everything', img: 'q1776', alt: 'The title screen: 1776, The Question That Started Everything', url: 'founding.flashpointhistory.com', rows: { [W]: 'Face the choices of the Revolution, one chapter at a time.' } },
+  1776: { id: '1776', kind: 'Simulation', t: '1776: The Question That Started Everything', img: 'q1776', alt: 'The title screen: 1776, The Question That Started Everything, over Philadelphia at dusk', url: 'founding.flashpointhistory.com', rows: { [W]: 'Face the choices of the Revolution, one chapter at a time.' } },
   // no Dred Scott button here (BK allowed it for the conference page only), so nothing here points at that case
   docket: { ...by.docket, img: 'bench', alt: 'Marbury v. Madison: the empty bench, with one chair marked Your seat', path: '/#/us/11.2/cases', more: null, rows: { ...without(dk, Q, N),
     [W]: cut(dk[W], ' The example here is <i>Dred Scott v. Sandford</i>.'), [S]: dk[S].filter(x => !x.includes('Dred Scott')), [C]: '<i>Marbury v. Madison, McCulloch v. Maryland, Gibbons v. Ogden, Worcester v. Georgia</i>' } },
