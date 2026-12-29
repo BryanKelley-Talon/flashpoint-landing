@@ -21,7 +21,7 @@ const SECTIONS = [
       [C]: "Indian cotton and the famine of 1876, the opium trade, Lin Zexu, the First Opium War, the Treaty of Nanjing, Leopold's Congo, the Meiji government, the Iwakura Mission, the Satsuma Rebellion",
       [T]: 'About 20 minutes of class. Solo. Students download a PDF game log and turn it in.',
       [N]: 'Students give orders for Britain and for King Leopold. The game covers famine, addiction and forced labor. Preview it. Its scenes were made with AI, and the first screen says so.' } },
-    { id: 'world-on-fire', t: 'World on Fire', plate: '1914', soon: 1 }] },
+    { id: 'world-on-fire', t: 'World on Fire', img: 'wof', alt: 'Choosing Sides: a map of Europe with a clue to match to the powers it describes', url: 'worldonfire.flashpointhistory.com' }] },
   { id: 'us', short: 'US 11R', name: 'US History and Government 11R', items: [
     { id: 'family-lines', t: 'Family Lines: The Ashwoods in Crisis (1820–1861)', img: 'family', alt: 'A sealed letter from the family trunk, with a button to break the seal', url: 'familylines.flashpointhistory.com', log: 1, rows: {
       [W]: "Students open a family's trunk and read nine documents in order: letters, journal pages, newspapers and notes. They watch one Missouri family split over slavery, then answer one question with two documents as proof.",
@@ -31,7 +31,7 @@ const SECTIONS = [
       [C]: "The Missouri Compromise, the Compromise of 1850, the Fugitive Slave Act, the Kansas-Nebraska Act, Bleeding Kansas, Dred Scott, John Brown's raid, the election of 1860, Fort Sumter",
       [T]: 'One class period. Solo, with three questions to talk over with a partner. Students write on a paper log.',
       [N]: 'The Ashwoods are an invented family. The events around them are real. The house, trunk and family pictures were made with AI. It uses language from the time about Black Americans, including words from the Dred Scott decision. Preview it.' } },
-    { id: '1861', t: '1861: The Weight of the Union', plate: '1861', soon: 1, log: 1, rows: {
+    { id: '1861', t: '1861: The Weight of the Union', img: 'l1861', alt: "Lincoln's blockade proclamation beside an advisor's questions", url: '1861.flashpointhistory.com', log: 1, rows: {
       [W]: 'Students are Abraham Lincoln. An advisor brings a real document, asks them to find the proof in it, and pushes back on their order. They make seven calls, then see what Lincoln did.',
       [Q]: "How did one president's decisions help save the Union?",
       [S]: ['11.3c why the North won', 'how presidential power grew, with habeas corpus and the Emancipation Proclamation', 'the ideas in the Gettysburg Address'],
@@ -77,7 +77,7 @@ const val = v => Array.isArray(v) ? `<ul>${v.map(x => `<li>${x.replace(/^(1[01]\
 const plate = p => `<div class="plate" aria-hidden="true"><span>${p}</span></div>`
 function entry(e) {
   const R = e.rows || {}, fold = [S, K, C].filter(k => R[k]).map(k => `<details><summary>${k}</summary>${val(R[k])}</details>`).join('')
-  const H = { bowl: 633, docassist: 715, arena: 682 }, im = (f, alt) => `<img src="img/${f}.webp" alt="${alt}" loading="lazy" width="1200" height="${H[f] || 675}">`, pic = e.img ? im(e.img, e.alt) : e.plate ? plate(e.plate) : ''
+  const H = { bowl: 633, docassist: 715, arena: 682, l1861: 646 }, im = (f, alt) => `<img src="img/${f}.webp" alt="${alt}" loading="lazy" width="1200" height="${H[f] || 675}">`, pic = e.img ? im(e.img, e.alt) : e.plate ? plate(e.plate) : ''
   const act = e.inside ? '' : `<div class="act">${e.soon ? '<span class="btn off">Coming</span>' : `<a class="btn" href="https://${e.url}" target="_blank" rel="noopener">Open it</a>`}${e.log ? '<span class="log">Paper log (PDF): coming</span>' : ''}${e.url ? `<span class="addr">${e.url}</span>` : ''}</div>`
   return `<article class="entry${e.inside ? ' inside' : ''}${e.soon ? ' soon' : ''}${e.rows ? '' : ' bare'}" id="${e.id}">${pic ? `<div class="pics">${pic}${e.img2 ? im(e.img2, e.alt2) : ''}</div>` : ''}<div class="body"><h3>${e.t}</h3>${R[W] ? `<p class="what">${R[W]}</p>` : ''}${e.note ? `<p class="try">${e.note}</p>` : ''}${act}${R[Q] ? `<div class="ask"><h4>${Q}</h4><p>${R[Q]}</p></div>` : ''}${R[T] ? `<div class="row"><h4>${T}</h4><p>${R[T]}</p></div>` : ''}${R[N] ? `<div class="row heads"><h4>${N}</h4><p>${R[N]}</p></div>` : ''}</div>${fold ? `<div class="folds">${fold}</div>` : ''}</article>`
 }
@@ -112,7 +112,7 @@ if(innerWidth>=960)document.querySelectorAll('details').forEach(d=>d.open=true);
 const T=fetch('Give-Your-AI-a-Desk.md').then(r=>r.ok?r.text():Promise.reject()),b=$('#copy');b.onclick=async()=>{const w=b.dataset.w||(b.dataset.w=b.textContent);let ok=false;try{if(navigator.clipboard&&window.ClipboardItem){await navigator.clipboard.write([new ClipboardItem({'text/plain':T.then(t=>new Blob([t],{type:'text/plain'}))})]);ok=true}}catch(e){}if(!ok)try{const t=await T,a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}catch(e){}if(ok){b.textContent='Copied';setTimeout(()=>b.textContent=w,2500)}}`
 const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0B1220"><title>It's Not the Tool, It's the Teacher</title><base href="/nyscss/"><link rel="icon" href="/favicon.png"><style>${css}</style></head><body>
 <header><div class="wrap"><h1>It's Not the Tool, <em>It's the Teacher</em></h1><p class="by">Bryan Kelley · NYSCSS 2027</p><p class="hi">Thanks for coming. The games and tools from my talk are here, free to use with your students.</p></div>
-<div class="strip">${live.map(e => `<a href="/nyscss/#${e.id}"><img src="img/${e.img}.webp" alt="" width="1200" height="675">${e.t.replace(/: The Ashwoods.*/, '')}</a>`).join('')}</div></header>
+<div class="strip">${live.map(e => `<a href="/nyscss/#${e.id}"><img src="img/${e.img}.webp" alt="" width="1200" height="675">${e.t.replace(/: The (Ashwoods|Weight).*/, '')}</a>`).join('')}</div></header>
 <nav aria-label="Courses"><div class="wrap">${SECTIONS.map(s => `<a href="/nyscss/#${s.id}">${s.short}</a>`).join('')}</div></nav><main>
 <div class="wrap tools"><div class="box desk"><h2>Give Your AI a Desk: A Walkthrough</h2><p>Give this to the AI you already use, and type “Let's start.” It helps you build a few short files, so your AI knows your course, your rules and where you left off.</p><div class="btns"><button class="btn" id="copy" aria-live="polite">Copy all</button><a class="btn two" href="Give-Your-AI-a-Desk.md" download>Download</a></div></div>
 <div class="box"><h2>Questions I didn't get to</h2><p>Ask me here. I need your name, your school and district, and an email so I can write back. Please don't include anything about a student.</p><div class="btns"><a class="btn" href="https://forms.gle/e6PUnazimUePuuAL7" target="_blank" rel="noopener">Ask a question</a></div></div>
