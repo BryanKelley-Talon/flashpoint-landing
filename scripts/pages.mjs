@@ -167,8 +167,15 @@ const without = (o, ...ks) => Object.fromEntries(Object.entries(o).filter(([k]) 
 const cut = (t, x) => { if (!t.includes(x)) throw new Error('front page: a line to cut is gone: ' + x); return t.replace(x, '') }
 const dk = by.docket.rows
 const FRONT = {
-  // 1776's own entry is Sam's to write (CJ 12:35); until then its pop-out holds the card's line
-  1776: { id: '1776', kind: 'Simulation', t: '1776: The Question That Started Everything', img: 'q1776', alt: 'The title screen: 1776, The Question That Started Everything, over Philadelphia at dusk', url: 'founding.flashpointhistory.com', rows: { [W]: 'Face the choices of the Revolution, one chapter at a time.' } },
+  // 1776's entry: Sam's final words, 2026-12-29 21:05 (BK yes 21:00; Danny's one fix in)
+  1776: { id: '1776', kind: 'Simulation', t: '1776: The Question That Started Everything', img: 'q1776', alt: 'The title screen: 1776, The Question That Started Everything, over Philadelphia at dusk', url: 'founding.flashpointhistory.com', rows: {
+    [W]: 'Students step into the lives of Benjamin Franklin, George Washington, Thomas Hutchinson and Joseph Brant. Over seven chapters, from 1754 to 1781, they make 14 decisions and see what each one costs.',
+    [Q]: 'Can people who share a cause actually stand together?',
+    [S]: ['11.2a the road to revolution', '11.2b independence, and what the war meant for Native nations', '11.2c the weak Articles of Confederation'],
+    [K]: 'Historical Context · Explanation',
+    [C]: 'the Albany Plan, the Proclamation of 1763, the Stamp Act, the Boston Massacre trials, the Haudenosaunee Confederacy, the Declaration of Independence, the French alliance, the Articles of Confederation',
+    [T]: 'One class period. Solo. Free, with no log-in.',
+    [N]: 'The scenes were made with AI. The four portraits are real paintings from the 1700s. The game covers slavery, mob violence and the loss of Native land. Preview it.' } },
   // no Dred Scott button here (BK allowed it for the conference page only), so nothing here points at that case
   docket: { ...by.docket, img: 'bench', alt: 'Marbury v. Madison: the empty bench, with one chair marked Your seat', path: '/#/us/11.2/cases', more: null, rows: { ...without(dk, Q, N),
     [W]: cut(dk[W], ' The example here is <i>Dred Scott v. Sandford</i>.'), [S]: dk[S].filter(x => !x.includes('Dred Scott')), [C]: '<i>Marbury v. Madison, McCulloch v. Maryland, Gibbons v. Ogden, Worcester v. Georgia</i>' } },
